@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#080b16" name="theme-color"/>
+<meta content="Explore 20 jogos clássicos de PC adaptados para o navegador. Encontre estratégia, FPS, RPG, simuladores e opções multiplayer em um só catálogo." name="description"/>
+<meta content="PlayPortado — clássicos lendários no seu navegador" property="og:title"/>
+<meta content="Um catálogo curado de jogos de PC que ganharam versões para navegador. Leia nossas análises e acesse os projetos de navegador." property="og:description"/>
+<title>PlayPortado — Clássicos lendários no seu navegador</title>
+<link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="style.css" rel="stylesheet"/>
+<script defer="" src="games.js"></script>
+<script defer="" src="reviews.js"></script>
+<script defer="" src="app.js"></script>
+<script defer="" src="config.js"></script>
+<script defer="" src="adsense.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<header class="topbar">
+<a aria-label="PlayPortado — início" class="brand" href="index.html">
+<span aria-hidden="true" class="brand-icon"><svg viewbox="0 0 48 48"><path d="M14 13h20c5 0 8 3 10 9l3 11c2 7-3 11-9 7l-7-6H17l-7 6c-6 4-11 0-9-7l3-11c2-6 5-9 10-9Z" fill="currentColor"></path><path d="M12 20h4v-4h5v4h4v5h-4v4h-5v-4h-4z" fill="#11142a"></path><circle cx="34" cy="20" fill="#11142a" r="2.7"></circle><circle cx="40" cy="25" fill="#11142a" r="2.7"></circle></svg></span>
+<span class="brand-type">Play<span>Portado</span><small>JOGOS NO SEU NAVEGADOR</small></span>
+</a>
+<nav aria-label="Navegação principal" class="topnav">
+<a class="nav-link active" data-topnav="inicio" href="#inicio"><span class="nav-symbol">⌂</span> Início</a>
+<a class="nav-link" data-topnav="catalogo" href="#catalogo"><span class="nav-symbol">▦</span> Catálogo</a>
+<a class="nav-link" data-filter-link="multiplayer" href="#catalogo"><span class="nav-symbol">♧</span> Multiplayer</a>
+
+</nav>
+<div class="header-right">
+<label class="site-search"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="10.7" cy="10.7" r="6.4"></circle><path d="m16 16 5 5"></path></svg><input aria-label="Buscar jogos" autocomplete="off" id="search-top" placeholder="Busque seu jogo..." type="search"/><kbd>/</kbd></label>
+<button aria-expanded="false" aria-label="Abrir categorias" class="mobile-toggle" id="mobile-menu-toggle"><span></span><span></span><span></span></button>
+
+</div>
+</header>
+<div class="app-layout" id="inicio">
+<aside aria-label="Categorias de jogos" class="sidebar" id="sidebar">
+<div class="sidebar-heading">EXPLORAR</div>
+<div class="side-menu">
+<button class="side-item selected" data-filter="todos"><span class="side-ico">▦</span> Todos os jogos <span class="count" data-count="todos">20</span></button>
+<button class="side-item" data-filter="estrategia"><span class="side-ico">♜</span> Estratégia <span class="count" data-count="estrategia">0</span></button>
+<button class="side-item" data-filter="fps"><span class="side-ico">◎</span> Ação / FPS <span class="count" data-count="fps">0</span></button>
+<button class="side-item" data-filter="rpg"><span class="side-ico">✧</span> RPG <span class="count" data-count="rpg">0</span></button>
+<button class="side-item" data-filter="simulacao"><span class="side-ico">▤</span> Simulação <span class="count" data-count="simulacao">0</span></button>
+<button class="side-item" data-filter="aventura"><span class="side-ico">◇</span> Aventura <span class="count" data-count="aventura">0</span></button>
+</div>
+
+
+
+<div class="sidebar-bottom">
+<div aria-hidden="true" class="sidebar-art"><div class="orb"></div><div class="gamepad">✚ <span>● ●</span></div></div>
+<p>Os clássicos estão a <strong>um clique de distância.</strong></p>
+<a href="sobre.html">Conhecer o projeto <span aria-hidden="true">↗</span></a>
+</div>
+</aside>
+<main class="main-content" id="conteudo">
+<div class="hero-grid">
+<section aria-label="Jogo em destaque" class="hero">
+<div class="hero-image"></div><div class="hero-vignette"></div>
+<div class="hero-body">
+<div class="eyebrow"><span class="live-pip"></span> EM DESTAQUE <span class="eyebrow-line"></span> SELEÇÃO RETRÔ</div>
+<div class="hero-mini">A LENDA ESTÁ DE VOLTA</div>
+<h1 id="hero-title">Red Alert <em>2</em></h1>
+<p id="hero-description">Construa sua base, comande exércitos e enfrente rivais em tempo real. Um clássico da estratégia agora acessível pelo navegador.</p>
+<div class="hero-tags" id="hero-tags"><span>♜ Estratégia</span><span>♧ Multiplayer</span><span>◉ No navegador</span></div>
+<div class="hero-actions">
+<a class="btn btn-primary" href="https://game.chronodivide.com/" id="hero-play" rel="noopener noreferrer" target="_blank"><span class="play-triangle">▶</span> Jogar agora</a>
+<button class="btn btn-ghost" id="hero-details" type="button"><span>ⓘ</span> Detalhes</button>
+</div>
+</div>
+<div class="hero-bottom"><span>ESCOLHA UM CLÁSSICO. REVIVA A HISTÓRIA.</span><div aria-label="Selecionar destaque" class="hero-dots" id="hero-dots"></div></div>
+<button aria-label="Destaque anterior" class="hero-arrow hero-prev" id="hero-prev">‹</button>
+<button aria-label="Próximo destaque" class="hero-arrow hero-next" id="hero-next">›</button>
+</section>
+<aside class="hero-aside">
+<div class="ad-block ad-sidebar" data-ad-slot="sidebar"><div class="ad-label">PUBLICIDADE</div><div class="ad-placeholder"><div class="ad-sparkle">✳</div><strong>Seu anúncio aqui</strong><span>Espaço reservado para<br/>Google AdSense</span><small>300 × 250</small></div></div>
+<div class="why-block"><div class="why-heading"><span>✦</span> POR QUE JOGAR AQUI?</div><p>Os grandes clássicos estão a apenas um clique.</p><div class="why-item"><span>✓</span> Seleção de jogos lendários</div><div class="why-item"><span>✓</span> Acesso aos projetos originais</div><div class="why-item"><span>✓</span> Multiplayer em vários títulos</div><div class="why-item"><span>✓</span> Catálogo organizado por gênero</div></div>
+</aside>
+</div>
+
+<div class="ad-block ad-banner" data-ad-slot="banner"><span class="ad-label">PUBLICIDADE</span><div class="banner-inner"><span class="ad-banner-icon">✳</span><div><strong>Um espaço para sua marca</strong><small>Área reservada para anúncio responsivo do Google AdSense</small></div><span class="ad-size">ANÚNCIO RESPONSIVO</span></div></div>
+
+
+
+<section aria-labelledby="catalog-title" class="catalog-section" id="catalogo"><div class="catalog-heading"><div><div class="section-mini-label">A BIBLIOTECA COMPLETA</div><h2 id="catalog-title">Explore o catálogo<span>.</span></h2><p>Compare jogos, leia análises originais e escolha o próximo clássico para jogar.</p></div><div class="catalog-controls"><label class="filter-select-wrap"><span class="sr-only">Ordenar jogos</span><select aria-label="Ordenar jogos" id="sort-select"><option value="default">Em destaque</option><option value="az">Nome: A–Z</option><option value="year">Mais antigos</option><option value="newest">Mais recentes</option></select></label><button class="btn btn-small-outline" id="random-game" type="button">⚄ Surpreenda-me</button></div></div><div class="active-filter-bar"><span id="results-label">20 jogos encontrados</span><button hidden="" id="clear-filters" type="button">Limpar filtros ×</button></div><div class="catalog-grid" id="all-games"></div><div class="empty-state" hidden="" id="empty-state"><div>☾</div><h3>Nenhum jogo por aqui</h3><p>Tente outro nome ou categoria.</p><button class="btn btn-primary" id="reset-empty">Ver todos os jogos</button></div></section>
+<section class="editorial-note" aria-label="Como avaliamos os jogos">
+ <span class="section-mini-label">GUIAS E ANÁLISES ORIGINAIS</span>
+ <h2>Mais que um link: contexto para escolher.</h2>
+ <p>Cada jogo do catálogo ganhou uma análise própria sobre mecânicas, pontos fortes, limitações e perfil de jogador. Os comentários são avaliações editoriais baseadas nas características conhecidas dos títulos, não notas inventadas nem promessas de que todas as versões web funcionem igualmente.</p>
+ <p>Abra um jogo e clique em <strong>“Ler análise completa”</strong> para conhecer os detalhes antes de acessar o site que o disponibiliza.</p>
+</section>
+<section class="about-strip"><div><span class="section-mini-label">A HISTÓRIA CONTINUA</span><h2>Os clássicos nunca saem de moda<span>.</span></h2><p>O PlayPortado é um catálogo independente que reúne links para projetos de preservação e adaptações de jogos clássicos para o navegador. A execução ocorre nos sites de destino, e alguns títulos exigem arquivos originais.</p><a class="text-link" href="sobre.html">Saiba como funciona ↗</a></div><div aria-hidden="true" class="about-symbol">PLAY<br/><span>PORTADO</span><small>EST. 2026</small></div></section>
+<footer class="footer"><div><span class="footer-brand">◈ Play<span>Portado</span></span><small>Feito para quem nunca esqueceu os clássicos.</small></div><nav aria-label="Informações"><a href="sobre.html">Sobre</a><a href="privacidade.html">Privacidade</a><a href="contato.html">Contato</a></nav><p>Projeto independente. Marcas e jogos pertencem aos seus respectivos titulares. © <span id="year"></span> PlayPortado.</p></footer>
+</main>
+</div>
+<div class="modal-overlay" hidden="" id="game-modal"><div aria-labelledby="modal-title" aria-modal="true" class="game-dialog" role="dialog"><button aria-label="Fechar detalhes" class="modal-close" id="modal-close">✕</button><div id="modal-content"></div></div></div>
+<div aria-live="polite" class="toast" id="toast" role="status"></div>
+</body>
+</html>
