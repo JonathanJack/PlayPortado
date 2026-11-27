@@ -10,6 +10,7 @@
 <meta content="Um catálogo curado de jogos de PC que ganharam versões para navegador. Leia nossas análises e acesse os projetos de navegador." property="og:description"/>
 <title>PlayPortado — Clássicos lendários no seu navegador</title>
 <link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="style.css" rel="stylesheet"/>
 <script defer="" src="games.js"></script>
 <script defer="" src="reviews.js"></script>
@@ -50,11 +51,15 @@
 
 
 
-<div class="sidebar-bottom">
+<div class="sidebar-bottom" style="opacity: 0;">
 <div aria-hidden="true" class="sidebar-art"><div class="orb"></div><div class="gamepad">✚ <span>● ●</span></div></div>
 <p>Os clássicos estão a <strong>um clique de distância.</strong></p>
 <a href="sobre.html">Conhecer o projeto <span aria-hidden="true">↗</span></a>
 </div>
+<div class="d-flex justify-content-center mb-2" style="
+    font-size: 9px;
+    color: #cd79c3;
+"><span>☠️ Criado por Jonathan Jackson 🏴&zwj;☠️</span></div>
 </aside>
 <main class="main-content" id="conteudo">
 <div class="hero-grid">
@@ -98,5 +103,7 @@
 </div>
 <div class="modal-overlay" hidden="" id="game-modal"><div aria-labelledby="modal-title" aria-modal="true" class="game-dialog" role="dialog"><button aria-label="Fechar detalhes" class="modal-close" id="modal-close">✕</button><div id="modal-content"></div></div></div>
 <div aria-live="polite" class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
