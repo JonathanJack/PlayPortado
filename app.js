@@ -9,9 +9,7 @@
   let currentFeatured = 0;
   let dialogOpener = null;
   let heroTimer;
-  let heroFirstTimer;
   const featured = GAMES.filter(game => game.featured);
-  // Primeira troca após 500 ms; as seguintes a cada 1.700 ms.
   const HERO_FIRST_DELAY_MS = 500;
   const HERO_INTERVAL_MS = 3700;
   const descriptions = {
@@ -84,23 +82,17 @@
     $('#hero-dots').innerHTML=featured.map((g,i)=>`<button type="button" data-featured="${i}" aria-label="Mostrar ${safe(g.title)}" aria-pressed="${i===currentFeatured}" class="${i===currentFeatured?'active':''}"></button>`).join('');
   }
   function stopAutoHero() {
-    clearTimeout(heroFirstTimer);
-    clearInterval(heroTimer);
-    heroFirstTimer=undefined;
+    clearTimeout(heroTimer);
     heroTimer=undefined;
   }
   function startAutoHero(isFirstVisit=false) {
     stopAutoHero();
     if(featured.length<2 || document.hidden || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if(isFirstVisit) {
-      heroFirstTimer=setTimeout(() => {
-        hero(currentFeatured+1);
-        heroFirstTimer=undefined;
-        heroTimer=setInterval(()=>hero(currentFeatured+1),HERO_INTERVAL_MS);
-      },HERO_FIRST_DELAY_MS);
-    } else {
-      heroTimer=setInterval(()=>hero(currentFeatured+1),HERO_INTERVAL_MS);
-    }
+    const duration=featured[currentFeatured].featuredDurationMs ?? (isFirstVisit ? HERO_FIRST_DELAY_MS : HERO_INTERVAL_MS);
+    heroTimer=setTimeout(() => {
+      hero(currentFeatured+1);
+      startAutoHero();
+    },duration);
   }
   function selectHero(index) {hero(index);startAutoHero();}
   function renderModal(game) {
@@ -151,7 +143,7 @@
     $('#mobile-menu-toggle').setAttribute('aria-expanded',open);
   });
   $('.hero').addEventListener('mouseenter',stopAutoHero);
-  $('.hero').addEventListener('mouseleave',startAutoHero);
+  $('.hero').addEventListener('mouseleave',()=>startAutoHero());
   $('.hero').addEventListener('focusin',stopAutoHero);
   $('.hero').addEventListener('focusout',()=>{ if(!$('.hero').contains(document.activeElement)) startAutoHero(); });
   document.addEventListener('visibilitychange',()=>document.hidden?stopAutoHero():startAutoHero());
