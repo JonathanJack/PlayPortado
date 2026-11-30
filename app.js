@@ -25,8 +25,8 @@
   function card(game) {
     return `<article class="game-card" data-game-id="${safe(game.id)}">
       <button type="button" class="game-card__main" data-details="${safe(game.id)}" aria-label="Ver detalhes de ${safe(game.fullTitle)}">
-        <div class="game-cover"><img src="${safe(game.image)}" alt="Arte ilustrativa de ${safe(game.fullTitle)}" loading="lazy"><span class="game-year">${game.year}</span><span class="game-play-over">▶ Ver jogo</span></div>
-        <div class="game-copy"><h3 title="${safe(game.fullTitle)}">${safe(game.title)}</h3><div class="game-meta"><span>${safe(game.categoryLabel)}</span>${game.multiplayer ? '<span class="online">● Multiplayer</span>' : '<span>◈ Clássico</span>'}${game.requirement ? `<span>${safe(game.requirement)}</span>` : ''}</div><p class="game-snippet">${safe(REVIEWS[game.id]?.tagline || game.summary)}</p></div>
+        <div class="game-cover">${game.image ? `<img src="${safe(game.image)}" alt="Capa de ${safe(game.fullTitle)}" loading="lazy">` : '<span class="game-cover-placeholder" aria-hidden="true">🏁</span>'}<span class="game-year">${game.year}</span><span class="game-play-over">▶ Ver jogo</span></div>
+        <div class="game-copy"><h3 title="${safe(game.fullTitle)}">${safe(game.title)}</h3><div class="game-meta"><span>${safe(game.categoryLabel)}</span>${game.multiplayer ? '<span class="online">● Multiplayer</span>' : '<span>◈ Clássico</span>'}${game.untested ? '<span class="untested-badge">⚠ Não testado</span>' : ''}${game.requirement ? `<span>${safe(game.requirement)}</span>` : ''}</div><p class="game-snippet">${safe(REVIEWS[game.id]?.tagline || game.summary)}</p></div>
       </button>
       <a class="game-review-link" href="jogos/${safe(game.id)}.html" aria-label="Ler análise de ${safe(game.fullTitle)}">Ler análise <span aria-hidden="true">↗</span></a>
     </article>`;
@@ -43,7 +43,7 @@
       case 'newest': games.sort((a,b) => b.year-a.year); break;
       default: games.sort((a,b) => b.popular-a.popular);
     }
-    return games;
+    return games.sort((a,b) => Number(Boolean(a.untested)) - Number(Boolean(b.untested)));
   }
   function renderCatalog() {
     const games = getFiltered();
@@ -96,8 +96,8 @@
   }
   function selectHero(index) {hero(index);startAutoHero();}
   function renderModal(game) {
-    $('#modal-content').innerHTML=`<div class="modal-cover"><img src="${safe(game.image)}" alt="Arte ilustrativa de ${safe(game.fullTitle)}"></div>
-      <div class="modal-details"><span class="modal-kicker">PLAYPORTADO • ${game.year} • ${safe(game.categoryLabel.toUpperCase())}</span><h2 id="modal-title">${safe(game.fullTitle)}</h2><div class="game-meta"><span>${safe(game.categoryLabel)}</span>${game.multiplayer?'<span class="online">● Multiplayer disponível</span>':'<span>◈ Modo clássico</span>'}<span>◉ Versão para navegador</span></div>
+    $('#modal-content').innerHTML=`<div class="modal-cover">${game.image ? `<img src="${safe(game.image)}" alt="Capa de ${safe(game.fullTitle)}">` : '<span class="game-cover-placeholder" aria-hidden="true">🏁</span>'}</div>
+      <div class="modal-details"><span class="modal-kicker">PLAYPORTADO • ${game.year} • ${safe(game.categoryLabel.toUpperCase())}</span><h2 id="modal-title">${safe(game.fullTitle)}</h2><div class="game-meta"><span>${safe(game.categoryLabel)}</span>${game.multiplayer?'<span class="online">● Multiplayer disponível</span>':'<span>◈ Modo clássico</span>'}<span>◉ Versão para navegador</span>${game.untested ? '<span class="untested-badge">⚠ Não testado</span>' : ''}</div>
       <p>${safe(game.summary)}</p><div class="modal-analysis"><span class="modal-analysis-label">NOSSA ANÁLISE</span><h3>${safe(REVIEWS[game.id]?.tagline || 'Conheça o jogo')}</h3><p>${safe(REVIEWS[game.id]?.opinion || game.summary)}</p><p><strong>Para quem é:</strong> ${safe(REVIEWS[game.id]?.audience || 'Para fãs de jogos clássicos.')}</p></div>
       <div class="modal-note"><b>Antes de jogar:</b> ${safe(game.note)} O PlayPortado apenas direciona para o serviço externo que mantém o jogo.</div>
       <div class="modal-actions"><a class="btn btn-primary" href="${safe(game.url)}" target="_blank" rel="noopener noreferrer">▶ Abrir jogo ↗</a><a class="btn btn-ghost" href="jogos/${safe(game.id)}.html">Ler análise completa ↗</a></div></div>`;
