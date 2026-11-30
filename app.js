@@ -20,7 +20,13 @@
   const normal = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const findGame = id => GAMES.find(g => g.id === id);
   const safe = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-  const count = filter => filter === 'todos' ? GAMES.length : filter === 'multiplayer' ? GAMES.filter(g=>g.multiplayer).length : GAMES.filter(g=>g.category===filter).length;
+  const matchesFilter = (game, filter) => {
+    if (filter === 'todos') return true;
+    if (filter === 'multiplayer') return game.multiplayer;
+    if (filter === 'direto') return !game.requiresGameFiles && !game.requirement;
+    return game.category === filter;
+  };
+  const count = filter => GAMES.filter(game => matchesFilter(game, filter)).length;
 
   function card(game) {
     return `<article class="game-card" data-game-id="${safe(game.id)}">
@@ -33,9 +39,8 @@
   }
   function getFiltered() {
     let games = GAMES.filter(g => {
-      const matchesFilter = currentFilter === 'todos' || (currentFilter === 'multiplayer' && g.multiplayer) || g.category === currentFilter;
       const searchable = normal(`${g.title} ${g.fullTitle} ${g.categoryLabel} ${g.summary} ${g.year}`);
-      return matchesFilter && (!query || searchable.includes(normal(query)));
+      return matchesFilter(g, currentFilter) && (!query || searchable.includes(normal(query)));
     });
     switch ($('#sort-select').value) {
       case 'az': games.sort((a,b) => a.title.localeCompare(b.title, 'pt-BR')); break;
@@ -56,7 +61,11 @@
       el.classList.toggle('selected', active);
       if (active) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current');
     });
-    $$('[data-count]').forEach(el => {el.textContent = count(el.dataset.count);});
+    $('[data-filter-link]').forEach(el => {
+      if (el.dataset.filterLink === currentFilter) el.setAttribute('aria-current', 'true');
+      else el.removeAttribute('aria-current');
+    });
+    $('[data-count]').forEach(el => {el.textContent = count(el.dataset.count);});
   }
   function filterTo(filter, scroll=true) {
     currentFilter=filter;
