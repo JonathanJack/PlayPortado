@@ -26,7 +26,7 @@
     return `<article class="game-card" data-game-id="${safe(game.id)}">
       <button type="button" class="game-card__main" data-details="${safe(game.id)}" aria-label="Ver detalhes de ${safe(game.fullTitle)}">
         <div class="game-cover"><img src="${safe(game.image)}" alt="Arte ilustrativa de ${safe(game.fullTitle)}" loading="lazy"><span class="game-year">${game.year}</span><span class="game-play-over">▶ Ver jogo</span></div>
-        <div class="game-copy"><h3 title="${safe(game.fullTitle)}">${safe(game.title)}</h3><div class="game-meta"><span>${safe(game.categoryLabel)}</span>${game.multiplayer ? '<span class="online">● Multiplayer</span>' : '<span>◈ Clássico</span>'}</div><p class="game-snippet">${safe(REVIEWS[game.id]?.tagline || game.summary)}</p></div>
+        <div class="game-copy"><h3 title="${safe(game.fullTitle)}">${safe(game.title)}</h3><div class="game-meta"><span>${safe(game.categoryLabel)}</span>${game.multiplayer ? '<span class="online">● Multiplayer</span>' : '<span>◈ Clássico</span>'}${game.requirement ? `<span>${safe(game.requirement)}</span>` : ''}</div><p class="game-snippet">${safe(REVIEWS[game.id]?.tagline || game.summary)}</p></div>
       </button>
       <a class="game-review-link" href="jogos/${safe(game.id)}.html" aria-label="Ler análise de ${safe(game.fullTitle)}">Ler análise <span aria-hidden="true">↗</span></a>
     </article>`;
