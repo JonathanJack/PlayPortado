@@ -9,41 +9,22 @@ PLAYPORTADO — CATÁLOGO DE JOGOS CLÁSSICOS NO NAVEGADOR
 2) O QUE JÁ FUNCIONA
    - Página responsiva estilo Netflix, com carrossel com primeira troca após 0,5 s e trocas seguintes a cada 1,7 s.
    - 20 jogos com links para projetos de navegador.
-   - Catálogo completo logo após a publicidade, busca instantânea e filtros.
+   - Catálogo completo logo abaixo do carrossel, busca instantânea e filtros.
    - Ordenação por nome/ano, seleção aleatória.
    - Sem login e sem favoritos: acesso direto aos jogos.
    - Descrições e análises editoriais únicas para os 20 jogos.
    - 20 páginas de análise em jogos/ (acessíveis a buscadores sem JS).
    - Detalhes com notas sobre arquivos originais / limitações.
-   - Espaços para Google AdSense, com implementação opcional.
    - Páginas Sobre, Privacidade e Contato (textos-base para personalizar).
    - Capas originais ilustrativas: não são artes oficiais dos jogos.
 
-3) ADSENSE — COMO ATIVAR (É NECESSÁRIA CONTA APROVADA)
-   A) Publique em domínio que você controla e cadastre-o no Google AdSense.
-   B) Na sua conta, obtenha o ID de editor, formato ca-pub-123... e
-      os IDs das duas unidades (bloco lateral e banner responsivo).
-   C) Abra config.js e preencha:
-      enabled: true,
-      publisherId: 'ca-pub-SEU_NUMERO_REAL',
-      slots: { banner:'SEU_SLOT_REAL', sidebar:'SEU_OUTRO_SLOT_REAL' }
-   D) Crie um arquivo ads.txt no domínio raiz SE E QUANDO for solicitado
-      com os dados REAIS fornecidos pelo AdSense. Não invente publisher ID.
-   E) Revise privacidade.html, informe contato verdadeiro e providencie
-      os controles de privacidade/consentimento aplicáveis.
-   F) Publicidade real não aparece em file:// ou automaticamente no ZIP.
-      O Google decide sobre a aprovação e exibição dos anúncios.
-
-   Documentação: https://support.google.com/adsense/answer/9274634
-   Documentação: https://support.google.com/adsense/answer/12131223
-
-4) COMO ADICIONAR NOVOS JOGOS
+3) COMO ADICIONAR NOVOS JOGOS
    Abra games.js e acrescente um objeto à lista PLAYPORTADO_GAMES.
    Campos: id, title, fullTitle, year, category, categoryLabel,
    multiplayer, popular, url, image, summary, note, accent.
    Salve a ilustração em assets/capas e informe o caminho.
 
-5) IMPORTANTE
+4) IMPORTANTE
    Os jogos ABREM NOS SITES ORIGINAIS, em nova aba, e NÃO são
    hospedados pelo PlayPortado. Algumas versões pedem arquivos do jogo.
    Verifique periodicamente a validade e licenças dos sites de destino.
@@ -58,14 +39,12 @@ ARQUIVOS
    reviews.js       Textos editoriais originais, em português
    jogos/           20 páginas individuais com análises e dicas
    app.js           Busca, filtros, modal, carrossel automático
-   config.js        Seu AdSense (desativado por padrão)
-   adsense.js       Script que ativa anúncios quando configurado
    sobre.html       Sobre o catálogo
    privacidade.html Política de privacidade (modelo)
    contato.html     Página de contato (modelo)
    assets/          Imagens locais, capas ilustrativas e favicon
 
-NOTA: O catálogo aparece logo abaixo do carrossel e do espaço de anúncio.
+NOTA: O catálogo aparece logo abaixo do carrossel.
 A área lateral SUA BIBLIOTECA, login/perfil e favoritos foram removidos.
 
-NOTA EDITORIAL: os textos são análises baseadas nas características conhecidas dos jogos, não testes recentes das versões web. Corrija informações desatualizadas antes de publicar. Publicar análises originais ajuda a enriquecer o site, mas não garante aprovação no AdSense.
+NOTA EDITORIAL: os textos são análises baseadas nas características conhecidas dos jogos, não testes recentes das versões web. Corrija informações desatualizadas antes de publicar.
