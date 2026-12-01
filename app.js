@@ -26,7 +26,7 @@
     return `<article class="game-card" data-game-id="${safe(game.id)}">
       <button type="button" class="game-card__main" data-details="${safe(game.id)}" aria-label="Ver detalhes de ${safe(game.fullTitle)}">
         <div class="game-cover">${game.image ? `<img src="${safe(game.image)}" alt="Capa de ${safe(game.fullTitle)}" loading="lazy">` : '<span class="game-cover-placeholder" aria-hidden="true">🏁</span>'}<span class="game-year">${game.year}</span><span class="game-play-over">▶ Ver jogo</span></div>
-        <div class="game-copy"><h3 title="${safe(game.fullTitle)}">${safe(game.title)}</h3><div class="game-meta"><span>${safe(game.categoryLabel)}</span>${game.multiplayer ? '<span class="online">● Multiplayer</span>' : '<span>◈ Clássico</span>'}${game.untested ? '<span class="untested-badge">⚠ Não testado</span>' : ''}${game.requirement ? `<span>${safe(game.requirement)}</span>` : ''}</div><p class="game-snippet">${safe(REVIEWS[game.id]?.tagline || game.summary)}</p></div>
+        <div class="game-copy"><h3 title="${safe(game.fullTitle)}">${safe(game.title)}</h3><div class="game-meta"><span>${safe(game.categoryLabel)}</span>${game.multiplayer ? '<span class="online">● Multiplayer</span>' : '<span>◈ Clássico</span>'}${game.untested ? '<span class="untested-badge">⚠ Não testado</span>' : ''}${game.requirement ? `<span>${safe(game.requirement)}</span>` : ''}${game.brazilian ? '<span>🇧🇷 Brasileiro</span>' : ''}</div><p class="game-snippet">${safe(REVIEWS[game.id]?.tagline || game.summary)}</p></div>
       </button>
       <a class="game-review-link" href="jogos/${safe(game.id)}.html" aria-label="Ler análise de ${safe(game.fullTitle)}">Ler análise <span aria-hidden="true">↗</span></a>
     </article>`;
@@ -73,7 +73,7 @@
     const game=featured[currentFeatured];
     $('#hero-title').innerHTML=safe(game.title).replace(/\s(\d+)$/, ' <em>$1</em>');
     $('#hero-description').textContent=descriptions[game.id] || game.summary;
-    $('#hero-tags').innerHTML=`<span>♜ ${safe(game.categoryLabel)}</span>${game.multiplayer?'<span>♧ Multiplayer</span>':''}<span>◉ No navegador</span>`;
+    $('#hero-tags').innerHTML=`<span>♜ ${safe(game.categoryLabel)}</span>${game.multiplayer?'<span>♧ Multiplayer</span>':''}${game.brazilian ? '<span>🇧🇷 Brasileiro</span>' : ''}<span>◉ No navegador</span>`;
     $('#hero-play').href=game.url;
     $('#hero-details').dataset.details=game.id;
     const art=game.id==='red-alert-2'?'assets/hero.webp':game.image;
