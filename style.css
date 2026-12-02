@@ -90,3 +90,12 @@
   font-size: 9px;
   color: #cd79c3;
 }
+
+.game-card--removed, .game-card--removed:hover {
+  border-color: var(--stroke);
+  box-shadow: none;
+  transform: none;
+}
+.game-card--removed .game-cover img { filter: grayscale(1) brightness(.66); }
+.game-card--removed .game-copy { color: var(--muted); }
+.game-card--removed .removed-badge { background: #38313e; color: #f3d8a3; }

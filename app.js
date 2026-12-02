@@ -9,7 +9,8 @@
   let currentFeatured = 0;
   let dialogOpener = null;
   let heroTimer;
-  const featured = GAMES.filter(game => game.featured);
+  const playableGames = GAMES.filter(game => !game.removed);
+  const featured = GAMES.filter(game => game.featured && !game.removed);
   const HERO_FIRST_DELAY_MS = 500;
   const HERO_INTERVAL_MS = 3700;
   const descriptions = {
@@ -23,6 +24,12 @@
   const count = filter => filter === 'todos' ? GAMES.length : filter === 'multiplayer' ? GAMES.filter(g=>g.multiplayer).length : GAMES.filter(g=>g.category===filter).length;
 
   function card(game) {
+    if (game.removed) {
+      return `<article class="game-card game-card--removed" data-game-id="${safe(game.id)}">
+        <div class="game-cover"><img src="${safe(game.image)}" alt="Capa de ${safe(game.fullTitle)}" loading="lazy"><span class="game-year">${game.year}</span></div>
+        <div class="game-copy"><h3>${safe(game.title)}</h3><div class="game-meta"><span>${safe(game.categoryLabel)}</span><span class="removed-badge">Removido temporariamente</span></div></div>
+      </article>`;
+    }
     return `<article class="game-card" data-game-id="${safe(game.id)}">
       <button type="button" class="game-card__main" data-details="${safe(game.id)}" aria-label="Ver detalhes de ${safe(game.fullTitle)}">
         <div class="game-cover">${game.image ? `<img src="${safe(game.image)}" alt="Capa de ${safe(game.fullTitle)}" loading="lazy">` : '<span class="game-cover-placeholder" aria-hidden="true">🏁</span>'}<span class="game-year">${game.year}</span><span class="game-play-over">▶ Ver jogo</span></div>
@@ -34,16 +41,16 @@
   function getFiltered() {
     let games = GAMES.filter(g => {
       const matchesFilter = currentFilter === 'todos' || (currentFilter === 'multiplayer' && g.multiplayer) || g.category === currentFilter;
-      const searchable = normal(`${g.title} ${g.fullTitle} ${g.categoryLabel} ${g.summary} ${g.year}`);
+      const searchable = normal(`${g.title} ${g.fullTitle} ${g.categoryLabel} ${g.summary ?? ''} ${g.year}`);
       return matchesFilter && (!query || searchable.includes(normal(query)));
     });
     switch ($('#sort-select').value) {
       case 'az': games.sort((a,b) => a.title.localeCompare(b.title, 'pt-BR')); break;
       case 'year': games.sort((a,b) => a.year-b.year); break;
       case 'newest': games.sort((a,b) => b.year-a.year); break;
-      default: games.sort((a,b) => b.popular-a.popular);
+      default: games.sort((a,b) => (b.popular ?? 0)-(a.popular ?? 0));
     }
-    return games.sort((a,b) => Number(Boolean(a.untested)) - Number(Boolean(b.untested)));
+    return games.sort((a,b) => Number(Boolean(a.removed)) - Number(Boolean(b.removed)) || Number(Boolean(a.untested)) - Number(Boolean(b.untested)));
   }
   function renderCatalog() {
     const games = getFiltered();
@@ -103,7 +110,7 @@
       <div class="modal-actions"><a class="btn btn-primary" href="${safe(game.url)}" target="_blank" rel="noopener noreferrer">▶ Abrir jogo ↗</a><a class="btn btn-ghost" href="jogos/${safe(game.id)}.html">Ler análise completa ↗</a></div></div>`;
   }
   function openModal(game) {
-    if(!game) return;
+    if(!game || game.removed) return;
     dialogOpener=document.activeElement;
     renderModal(game);
     $('#game-modal').hidden=false;
@@ -135,7 +142,7 @@
   $('#sort-select').addEventListener('change',renderCatalog);
   $('#clear-filters').addEventListener('click',()=>filterTo('todos',false));
   $('#reset-empty').addEventListener('click',()=>filterTo('todos',false));
-  $('#random-game').addEventListener('click',()=>openModal(GAMES[Math.floor(Math.random()*GAMES.length)]));
+  $('#random-game').addEventListener('click',()=>openModal(playableGames[Math.floor(Math.random()*playableGames.length)]));
   $('#hero-prev').addEventListener('click',()=>selectHero(currentFeatured-1));
   $('#hero-next').addEventListener('click',()=>selectHero(currentFeatured+1));
   $('#mobile-menu-toggle').addEventListener('click',()=>{
