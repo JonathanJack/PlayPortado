@@ -1,0 +1,1 @@
+export default { fetch() { return new Response("PlayPortado em diagnóstico.", { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } }) } };
