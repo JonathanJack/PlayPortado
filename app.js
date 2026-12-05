@@ -26,13 +26,13 @@
   function card(game) {
     if (game.removed) {
       return `<article class="game-card game-card--removed" data-game-id="${safe(game.id)}">
-        <div class="game-cover"><img src="${safe(game.image)}" alt="Capa de ${safe(game.fullTitle)}" loading="lazy"><span class="game-year">${game.year}</span></div>
+        <div class="game-cover"><img src="${safe(game.image)}" alt="Capa de ${safe(game.fullTitle)}" loading="lazy">${game.year ? `<span class="game-year">${game.year}</span>` : ""}</div>
         <div class="game-copy"><h3>${safe(game.title)}</h3><div class="game-meta"><span>${safe(game.categoryLabel)}</span><span class="removed-badge">Removido temporariamente</span></div></div>
       </article>`;
     }
     return `<article class="game-card" data-game-id="${safe(game.id)}">
       <button type="button" class="game-card__main" data-details="${safe(game.id)}" aria-label="Ver detalhes de ${safe(game.fullTitle)}">
-        <div class="game-cover">${game.image ? `<img src="${safe(game.image)}" alt="Capa de ${safe(game.fullTitle)}" loading="lazy">` : '<span class="game-cover-placeholder" aria-hidden="true">🏁</span>'}<span class="game-year">${game.year}</span><span class="game-play-over">▶ Ver jogo</span></div>
+        <div class="game-cover">${game.image ? `<img src="${safe(game.image)}" alt="Capa de ${safe(game.fullTitle)}" loading="lazy">` : '<span class="game-cover-placeholder" aria-hidden="true">🎮</span>'}${game.year ? `<span class="game-year">${game.year}</span>` : ""}<span class="game-play-over">▶ Ver jogo</span></div>
         <div class="game-copy"><h3 title="${safe(game.fullTitle)}">${safe(game.title)}</h3><div class="game-meta"><span>${safe(game.categoryLabel)}</span>${game.multiplayer ? '<span class="online">● Multiplayer</span>' : '<span>◈ Clássico</span>'}${game.untested ? '<span class="untested-badge">⚠ Não testado</span>' : ''}${game.requirement ? `<span>${safe(game.requirement)}</span>` : ''}${game.brazilian ? '<span class="brazilian-badge"><svg width="18" height="13" viewBox="0 0 28 20" aria-hidden="true" focusable="false" style="vertical-align:-2px;margin-right:4px"><rect width="28" height="20" rx="2" fill="#149548"/><path d="m14 2.6 11 7.4-11 7.4L3 10Z" fill="#ffdf32"/><circle cx="14" cy="10" r="4.3" fill="#244aa2"/><path d="M10.1 9.1c2.8-.3 5.3.7 7.1 2.2" fill="none" stroke="#fff" stroke-width="1"/></svg>Brasileiro</span>' : ''}</div><p class="game-snippet">${safe(REVIEWS[game.id]?.tagline || game.summary)}</p></div>
       </button>
       <a class="game-review-link" href="jogos/${safe(game.id)}.html" aria-label="Ler análise de ${safe(game.fullTitle)}">Ler análise <span aria-hidden="true">↗</span></a>
@@ -46,8 +46,8 @@
     });
     switch ($('#sort-select').value) {
       case 'az': games.sort((a,b) => a.title.localeCompare(b.title, 'pt-BR')); break;
-      case 'year': games.sort((a,b) => a.year-b.year); break;
-      case 'newest': games.sort((a,b) => b.year-a.year); break;
+      case 'year': games.sort((a,b) => (a.year ?? Infinity)-(b.year ?? Infinity)); break;
+      case 'newest': games.sort((a,b) => (b.year ?? -Infinity)-(a.year ?? -Infinity)); break;
       default: games.sort((a,b) => (b.popular ?? 0)-(a.popular ?? 0));
     }
     return games.sort((a,b) => Number(Boolean(a.removed)) - Number(Boolean(b.removed)) || Number(Boolean(a.untested)) - Number(Boolean(b.untested)));
@@ -103,8 +103,8 @@
   }
   function selectHero(index) {hero(index);startAutoHero();}
   function renderModal(game) {
-    $('#modal-content').innerHTML=`<div class="modal-cover">${game.image ? `<img src="${safe(game.image)}" alt="Capa de ${safe(game.fullTitle)}">` : '<span class="game-cover-placeholder" aria-hidden="true">🏁</span>'}</div>
-      <div class="modal-details"><span class="modal-kicker">PLAYPORTADO • ${game.year} • ${safe(game.categoryLabel.toUpperCase())}</span><h2 id="modal-title">${safe(game.fullTitle)}</h2><div class="game-meta"><span>${safe(game.categoryLabel)}</span>${game.multiplayer?'<span class="online">● Multiplayer disponível</span>':'<span>◈ Modo clássico</span>'}<span>◉ Versão para navegador</span>${game.brazilian ? '<span class="brazilian-badge"><svg width="18" height="13" viewBox="0 0 28 20" aria-hidden="true" focusable="false" style="vertical-align:-2px;margin-right:4px"><rect width="28" height="20" rx="2" fill="#149548"/><path d="m14 2.6 11 7.4-11 7.4L3 10Z" fill="#ffdf32"/><circle cx="14" cy="10" r="4.3" fill="#244aa2"/><path d="M10.1 9.1c2.8-.3 5.3.7 7.1 2.2" fill="none" stroke="#fff" stroke-width="1"/></svg>Brasileiro</span>' : ''}${game.untested ? '<span class="untested-badge">⚠ Não testado</span>' : ''}</div>
+    $('#modal-content').innerHTML=`<div class="modal-cover">${game.image ? `<img src="${safe(game.image)}" alt="Capa de ${safe(game.fullTitle)}">` : '<span class="game-cover-placeholder" aria-hidden="true">🎮</span>'}</div>
+      <div class="modal-details"><span class="modal-kicker">PLAYPORTADO • ${game.year ? `${game.year} • ` : ""}${safe(game.categoryLabel.toUpperCase())}</span><h2 id="modal-title">${safe(game.fullTitle)}</h2><div class="game-meta"><span>${safe(game.categoryLabel)}</span>${game.multiplayer?'<span class="online">● Multiplayer disponível</span>':'<span>◈ Modo clássico</span>'}<span>◉ Versão para navegador</span>${game.brazilian ? '<span class="brazilian-badge"><svg width="18" height="13" viewBox="0 0 28 20" aria-hidden="true" focusable="false" style="vertical-align:-2px;margin-right:4px"><rect width="28" height="20" rx="2" fill="#149548"/><path d="m14 2.6 11 7.4-11 7.4L3 10Z" fill="#ffdf32"/><circle cx="14" cy="10" r="4.3" fill="#244aa2"/><path d="M10.1 9.1c2.8-.3 5.3.7 7.1 2.2" fill="none" stroke="#fff" stroke-width="1"/></svg>Brasileiro</span>' : ''}${game.untested ? '<span class="untested-badge">⚠ Não testado</span>' : ''}</div>
       <p>${safe(game.summary)}</p><div class="modal-analysis"><span class="modal-analysis-label">NOSSA ANÁLISE</span><h3>${safe(REVIEWS[game.id]?.tagline || 'Conheça o jogo')}</h3><p>${safe(REVIEWS[game.id]?.opinion || game.summary)}</p><p><strong>Para quem é:</strong> ${safe(REVIEWS[game.id]?.audience || 'Para fãs de jogos clássicos.')}</p></div>
       <div class="modal-note"><b>Antes de jogar:</b> ${safe(game.note)} O PlayPortado apenas direciona para o serviço externo que mantém o jogo.</div>
       <div class="modal-actions"><a class="btn btn-primary" href="${safe(game.url)}" target="_blank" rel="noopener noreferrer">▶ Abrir jogo ↗</a><a class="btn btn-ghost" href="jogos/${safe(game.id)}.html">Ler análise completa ↗</a></div></div>`;
