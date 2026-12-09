@@ -5,7 +5,7 @@ export async function onRequestGet({ env }) {
   const ids = [...new Set([...results.map(row => row.game_id), 'need-for-speed-most-wanted'])];
   const sorted = ids.map(id => ({ id, total: totals.get(id) || 0 }))
     .sort((a, b) => b.total - a.total || a.id.localeCompare(b.id));
-  const lines = ['Jogo\\tCliques', ...sorted.map(row => `${titles[row.id] || row.id}\\t${row.total}`)];
+  const lines = ['Jogo\tCliques', ...sorted.map(row => `${titles[row.id] || row.id}\t${row.total}`)];
   return new Response(lines.join('\n') + '\n', {
     headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' }
   });
