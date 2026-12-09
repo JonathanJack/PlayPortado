@@ -99,3 +99,8 @@
 .game-card--removed .game-cover img { filter: grayscale(1) brightness(.66); }
 .game-card--removed .game-copy { color: var(--muted); }
 .game-card--removed .removed-badge { background: #38313e; color: #f3d8a3; }
+
+/* Ajustes solicitados: mover a chamada ao catálogo e centralizar as setas do carrossel. */
+.catalog-tagline{font-size:10px!important;letter-spacing:1.3px;font-weight:800;color:#a2a0b6!important;margin-top:7px!important}
+.hero-bottom{left:50%;right:auto;transform:translateX(-50%);justify-content:center}
+.hero-arrow{top:50%;margin-top:0}
