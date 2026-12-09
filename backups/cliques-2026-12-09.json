@@ -1,1 +1,23 @@
-{}
+{
+  "database": "playportado-cliques",
+  "table": "game_clicks",
+  "captured_at": "2026-12-09",
+  "note": "Snapshot obtido diretamente de Cloudflare D1: SELECT game_id,total FROM game_clicks. Dump SQL nativo também foi gerado pelo Cloudflare.",
+  "totals": {
+    "bah-city": 13,
+    "battlefield-1942": 10,
+    "battlefield-2": 49,
+    "black": 35,
+    "diablo": 4,
+    "freeciv": 3,
+    "minecraft-classic": 4,
+    "need-for-speed-underground-2": 61,
+    "quake-1": 4,
+    "quake-3": 6,
+    "red-alert-2": 9,
+    "simpsons-hit-and-run": 7,
+    "starcraft": 3,
+    "vice-city": 35,
+    "war-era": 5
+  }
+}
