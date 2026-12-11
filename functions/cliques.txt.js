@@ -22,10 +22,10 @@ const GAME_TITLES = {
 export async function onRequestGet({ env }) {
   const { results } = await env.CLICKS.prepare('SELECT game_id,total FROM game_clicks').all();
   const sorted = results.sort((a, b) => b.total - a.total || a.game_id.localeCompare(b.game_id));
-  const lines = ['Jogo\\tCliques', ...sorted.map(row =>
-    `${GAME_TITLES[row.game_id] || row.game_id}\\t${row.total}`
+  const lines = ['Jogo\tCliques', ...sorted.map(row =>
+    `${GAME_TITLES[row.game_id] || row.game_id}\t${row.total}`
   )];
-  return new Response(lines.join('\\n') + '\\n', {
+  return new Response(lines.join('\n') + '\n', {
     headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' }
   });
 }
