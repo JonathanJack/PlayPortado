@@ -104,3 +104,7 @@
 .catalog-tagline{font-size:10px!important;letter-spacing:1.3px;font-weight:800;color:#a2a0b6!important;margin-top:7px!important}
 .hero-bottom{left:50%;right:auto;transform:translateX(-50%);justify-content:center}
 .hero-arrow{top:50%;margin-top:0}
+
+
+/* Destaque temporário para jogos recém-adicionados. */
+.game-meta .novelty-badge,.hero-tags .novelty-badge{background:linear-gradient(120deg,#ff3c68,#f27b2b);color:#fff;font-weight:900;border:1px solid #ffbd72;box-shadow:0 0 12px #ff4b6d55}

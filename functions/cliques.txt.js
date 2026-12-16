@@ -1,5 +1,6 @@
 const GAME_TITLES = {
   'need-for-speed-most-wanted': 'Need for Speed: Most Wanted',
+  'need-for-speed-undercover': 'Need for Speed: Undercover',
   'need-for-speed-underground-2': 'Need for Speed: Underground 2',
   'vice-city': 'GTA: Vice City',
   'battlefield-2': 'Battlefield 2',

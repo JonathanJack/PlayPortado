@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">Need for Speed Undercover — arte ilustrativa</title>
+<desc id="desc">Carro esportivo estilizado em uma rodovia noturna com luzes vermelhas e azuis de perseguição.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#090b13"/><stop offset=".55" stop-color="#24121e"/><stop offset="1" stop-color="#080b12"/></linearGradient>
+ <linearGradient id="road" x2="0" y2="1"><stop stop-color="#292333"/><stop offset="1" stop-color="#08090f"/></linearGradient>
+ <linearGradient id="car" x2="0" y2="1"><stop stop-color="#f25b4d"/><stop offset="1" stop-color="#711d2d"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="16"/></filter>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<path d="M0 490 370 270h490l340 360H0Z" fill="url(#road)"/>
+<path d="M600 318 560 630M680 318 820 630" stroke="#f3c9a4" stroke-opacity=".42" stroke-width="7" stroke-dasharray="34 34"/>
+<path d="M0 335h340M0 365h270M860 250h340M900 281h300" stroke="#e93453" stroke-width="5" opacity=".55"/>
+<circle cx="920" cy="265" r="90" fill="#e2324f" opacity=".34" filter="url(#glow)"/>
+<circle cx="1020" cy="260" r="80" fill="#377eff" opacity=".3" filter="url(#glow)"/>
+<g transform="translate(280 320)">
+ <ellipse cx="325" cy="210" rx="340" ry="32" fill="#e52c48" opacity=".3" filter="url(#glow)"/>
+ <path d="m65 180 42-75q18-31 74-42l100-18q66-9 112 30l68 61 105 22q39 7 49 42l13 46H39l8-39q3-18 18-27Z" fill="url(#car)" stroke="#ff9c72" stroke-width="5"/>
+ <path d="m205 77 72-13q70-9 110 25l47 47H157l30-43q7-11 18-16Z" fill="#a7bdd0" opacity=".8"/>
+ <path d="m205 78 55 58M385 88l34 48" stroke="#41151f" stroke-width="7"/>
+ <path d="M50 171h92m380 8 105 20" stroke="#fff4de" stroke-width="14" stroke-linecap="round"/>
+ <circle cx="163" cy="248" r="48" fill="#08090d" stroke="#758091" stroke-width="10"/><circle cx="163" cy="248" r="16" fill="#b4bcc4"/>
+ <circle cx="474" cy="248" r="48" fill="#08090d" stroke="#758091" stroke-width="10"/><circle cx="474" cy="248" r="16" fill="#b4bcc4"/>
+</g>
+<rect x="56" y="55" width="8" height="420" fill="#f3435e"/>
+<text x="98" y="105" fill="#ffb47c" font-family="Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="7">CORRIDAS • PERSEGUIÇÕES • INFILTRAÇÃO</text>
+<text x="91" y="200" fill="#fff" font-family="Arial,sans-serif" font-size="58" font-weight="900" letter-spacing="-2">NEED FOR SPEED</text>
+<text x="88" y="278" fill="#ff5961" font-family="Arial,sans-serif" font-size="74" font-weight="900" letter-spacing="4">UNDERCOVER</text>
+<text x="98" y="570" fill="#d6d5dc" font-family="Arial,sans-serif" font-size="20" letter-spacing="5">ARTE ILUSTRATIVA • PLAYPORTADO</text>
+</svg>
