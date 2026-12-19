@@ -1,4 +1,5 @@
 const GAME_TITLES = {
+  'sonic-the-hedgehog': 'Sonic the Hedgehog',
   'need-for-speed-most-wanted': 'Need for Speed: Most Wanted',
   'need-for-speed-undercover': 'Need for Speed: Undercover',
   'need-for-speed-underground-2': 'Need for Speed: Underground 2',

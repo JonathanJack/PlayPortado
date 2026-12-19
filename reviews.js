@@ -1,5 +1,14 @@
 /* Textos editoriais originais, preparados para o PlayPortado. Não representam testes práticos de todas as versões web. */
 window.PLAYPORTADO_REVIEWS = {
+  "sonic-the-hedgehog": {
+    "tagline": "Velocidade e plataformas no clássico de 16 bits.",
+    "intro": "Sonic the Hedgehog estreou no Mega Drive em 1991 e apresentou Green Hill Zone e o conflito com o Dr. Robotnik.",
+    "gameplay": "Corra, pule sobre obstáculos e recolha anéis. As rampas e os loops recompensam a manutenção do ritmo.",
+    "opinion": "A combinação de caminhos alternativos, cores e música tornou o jogo um dos grandes nomes dos jogos de plataforma.",
+    "caveat": "A edição web é emulada por um serviço externo e pode apresentar diferenças de áudio e controles.",
+    "audience": "Para quem gosta de plataforma clássica e jogos rápidos.",
+    "tip": "Colete anéis antes de atravessar áreas com inimigos."
+  },
   "red-alert-2": {
     "tagline": "Estratégia acessível, caótica e cheia de personalidade.",
     "intro": "Red Alert 2 é uma porta de entrada excelente para quem quer descobrir por que os jogos de estratégia em tempo real dominaram tantas lan houses e computadores domésticos. O universo alternativo da Guerra Fria dá personalidade ao combate sem exigir que o jogador leve o cenário tão a sério.",
