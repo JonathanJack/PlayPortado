@@ -35,6 +35,11 @@
 <aside class="review-aside"><h2>Ficha do jogo</h2><dl><dt>Ano</dt><dd>1991</dd><dt>Plataforma</dt><dd>Mega Drive</dd><dt>Gênero</dt><dd>Plataforma</dd></dl></aside>
 </div>
 </main>
-<script>setTimeout(() => document.querySelector('.novelty-badge')?.remove(), Math.max(0, Date.parse('2026-12-26T23:59:59-03:00') - Date.now()) > 2147483647 ? 2147483647 : Math.max(0, Date.parse('2026-12-26T23:59:59-03:00') - Date.now()));</script>
+<script>
+const expiresAt = Date.parse('2026-12-26T13:00:00-03:00');
+const badge = document.querySelector('.novelty-badge');
+if (Date.now() >= expiresAt) badge?.remove();
+else setTimeout(() => badge?.remove(), expiresAt - Date.now());
+</script>
 </body>
 </html>
